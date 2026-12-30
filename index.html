@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6fa">
+  <title>Birthday Club ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card paper">
+      <span class="sticker sticker-one">✿</span><span class="sticker sticker-two">♡</span>
+      <p class="eyebrow">FIVE FRIENDS · ENDLESS MEMORIES</p>
+      <h1>Birthday Club <span>♡</span></h1>
+      <p class="intro">Nuestro pequeño rincón de amistad.</p>
+      <div class="login-art" aria-hidden="true">🎀 ✨ 🎂 🌷 💌</div>
+      <label for="clubCode">Código del club</label>
+      <input id="clubCode" type="password" placeholder="Ingresá el código compartido" autocomplete="current-password">
+      <button id="loginButton" class="primary-btn">Entrar a nuestro mundo ✨</button>
+      <p id="loginError" class="error" role="alert"></p>
+      <small>Demo inicial: cambiá el código en <code>app.js</code>.</small>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <header class="topbar">
+      <a class="brand" href="#" data-section="home">Birthday <em>Club</em> ♡</a>
+      <span class="top-note">hecho con amor entre amigas ✿</span>
+      <button id="logoutButton" class="tiny-btn" title="Salir">Salir</button>
+    </header>
+
+    <main id="mainContent">
+      <section id="home" class="page-section active">
+        <div class="hero paper">
+          <div class="hero-copy">
+            <p class="eyebrow">OUR LITTLE CORNER OF HAPPINESS</p>
+            <h2>Un mundo de<br><em>nosotras cinco.</em></h2>
+            <p>Regalos, recuerdos, cartas y planes para seguir sumando historias.</p>
+            <span class="handwritten">las quiero mucho ♡</span>
+          </div>
+          <div class="hero-doodle" aria-hidden="true">🌼<br>🎀</div>
+        </div>
+        <div class="section-heading">
+          <div><p class="eyebrow">THE GIRL GANG</p><h2>Nuestras cinco ♡</h2></div>
+          <span class="tape">besties forever</span>
+        </div>
+        <div id="friendCollage" class="friend-grid"></div>
+        <div class="home-lower">
+          <article class="mini-panel birthday-panel">
+            <span class="panel-icon">🎂</span><div><p class="eyebrow">SAVE THE DATE</p><h3>Próximo cumpleaños</h3><p id="nextBirthday">Agreguen sus fechas en cada perfil.</p></div>
+          </article>
+          <article class="mini-panel quote-panel">
+            <span class="panel-icon">💌</span><div><p class="eyebrow">LITTLE REMINDER</p><h3>Los mejores regalos</h3><p>Son los que vienen con amor y una historia para contar.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="profiles" class="page-section">
+        <div class="page-title"><p class="eyebrow">GET TO KNOW US</p><h2>Nuestras amigas</h2><p>Cada una tiene su rinconcito. Elegí una tarjeta para verla.</p></div>
+        <div id="profileGrid" class="friend-grid"></div>
+      </section>
+
+      <section id="calendar" class="page-section">
+        <div class="page-title"><p class="eyebrow">CAKE, CANDLES & WISHES</p><h2>Calendario de cumpleaños 🎂</h2><p>Las fechas especiales que nunca queremos olvidar.</p></div>
+        <div class="paper calendar-wrap"><div id="birthdayList" class="birthday-list"></div></div>
+      </section>
+
+      <section id="wishlist" class="page-section">
+        <div class="page-title"><p class="eyebrow">A LITTLE WISH LIST</p><h2>Wishlist 🎁</h2><p>Ideas para regalar y pequeños deseos.</p></div>
+        <div class="toolbar"><label for="wishlistFriend">Ver deseos de</label><select id="wishlistFriend"></select></div>
+        <form id="wishForm" class="paper form-card">
+          <h3>＋ Agregar un deseo</h3>
+          <div class="form-grid">
+            <label>¿Qué te gustaría?<input name="title" required maxlength="80" placeholder="Ej. Un libro, perfume..."></label>
+            <label>Link del producto<input name="url" type="url" placeholder="https://..."></label>
+            <label>Prioridad<select name="priority"><option>Me encantaría 💗</option><option>Me gustaría ⭐</option><option>Un lindo detalle 🎀</option></select></label>
+          </div>
+          <button class="primary-btn" type="submit">Guardar deseo</button>
+          <p class="form-hint">En esta demo, los deseos se guardan en este navegador.</p>
+        </form>
+        <div id="wishlistGrid" class="wish-grid"></div>
+      </section>
+
+      <section id="gallery" class="page-section">
+        <div class="page-title"><p class="eyebrow">LITTLE MOMENTS</p><h2>Nuestros recuerdos 📸</h2><p>Fotos de cumpleaños, salidas y momentos que queremos guardar.</p></div>
+        <form id="photoForm" class="paper form-card">
+          <h3>＋ Sumar un recuerdo</h3>
+          <div class="form-grid">
+            <label>Descripción<input name="caption" maxlength="90" placeholder="Una tarde inolvidable..."></label>
+            <label class="file-label">Elegir foto<input name="photo" type="file" accept="image/*" required></label>
+          </div>
+          <button class="primary-btn" type="submit">Agregar a la galería</button>
+          <p class="form-hint">La imagen se guarda localmente en esta demo. No se comparte entre dispositivos.</p>
+        </form>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </section>
+
+      <section id="letters" class="page-section">
+        <div class="page-title"><p class="eyebrow">WORDS FROM THE HEART</p><h2>Cartitas digitales 💌</h2><p>Mensajes públicos para todas o privados para una amiga.</p></div>
+        <form id="letterForm" class="paper form-card">
+          <h3>Escribir una cartita</h3>
+          <div class="form-grid">
+            <label>Tu nombre<select name="author" class="friend-options"></select></label>
+            <label>Para<select name="recipient" id="letterRecipient"><option value="Todas">Todas 💕</option></select></label>
+            <label>Visibilidad<select name="visibility"><option value="Pública">Pública</option><option value="Privada">Privada</option></select></label>
+          </div>
+          <label>Tu mensaje<textarea name="message" rows="4" required maxlength="1000" placeholder="Queridas amigas..."></textarea></label>
+          <button class="primary-btn" type="submit">Guardar cartita 💗</button>
+        </form>
+        <div id="letterList" class="letter-list"></div>
+      </section>
+
+      <section id="plans" class="page-section">
+        <div class="page-title"><p class="eyebrow">LET'S MAKE MEMORIES</p><h2>Planes juntas 🧺</h2><p>Todas pueden proponer una idea y mantenerla en la lista.</p></div>
+        <form id="planForm" class="paper form-card">
+          <h3>＋ Proponer un plan</h3>
+          <div class="form-grid">
+            <label>Idea<input name="title" required maxlength="90" placeholder="Ej. Picnic en el parque"></label>
+            <label>Lugar o link<input name="place" placeholder="Lugar, dirección o enlace"></label>
+          </div>
+          <label>Descripción<textarea name="description" rows="2" maxlength="400" placeholder="¿Qué hacemos?"></textarea></label>
+          <button class="primary-btn" type="submit">Agregar plan</button>
+        </form>
+        <div id="planList" class="plan-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-section="home"><span>⌂</span><small>Inicio</small></button>
+      <button class="nav-item" data-section="profiles"><span>♡</span><small>Amigas</small></button>
+      <button class="nav-item" data-section="calendar"><span>▦</span><small>Fechas</small></button>
+      <button class="nav-item" data-section="wishlist"><span>♧</span><small>Wishlist</small></button>
+      <button class="nav-item" data-section="gallery"><span>▣</span><small>Fotos</small></button>
+      <button class="nav-item" data-section="letters"><span>✉</span><small>Cartas</small></button>
+      <button class="nav-item" data-section="plans"><span>✿</span><small>Planes</small></button>
+    </nav>
+  </div>
+
+  <dialog id="profileDialog" class="profile-dialog paper">
+    <button class="dialog-close" id="closeProfile" aria-label="Cerrar">×</button>
+    <div id="profileDialogContent"></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
